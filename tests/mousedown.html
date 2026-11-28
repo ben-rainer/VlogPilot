@@ -14,7 +14,7 @@
 </head>
 
 <body>
-    <button style="width: 400px; height: 400px;" id="btn" onmousedown="down(this)" ontouchstart="down(this)" onmouseup="up(this)" ontouchend="up(this)"></button>
+    <button style="width: 400px; height: 400px;" id="btn" onpointerdown="down(this)" onpointerup="up(this)" onpointerleave="up(this)" onpointercancel="up(this)" onpointerout="up(this)"></button>
     <p>
         <b>Down: </b> <span id="downcounter">0</span><br>
         <b>Up: </b> <span id="upcounter">0</span><br>

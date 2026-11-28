@@ -5,11 +5,37 @@
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, initial-scale=1'>
     <title>Mouse-Down Test</title>
-    <link rel='stylesheet' href='main.css'>
+
+    <style>
+        * {
+            font-family: 'Times New Roman', Times, serif;
+        }
+    </style>
 </head>
 
 <body>
-    <button style="width: 400px; height: 400px;" id="btn" onmousedown="this.style.backgroundColor = 'orange'" onmouseup="this.style.backgroundColor = 'green'"></button>
+    <button style="width: 400px; height: 400px;" id="btn" onmousedown="down(this)" ontouchstart="down(this)" onmouseup="up(this)" ontouchend="up(this)"></button>
+    <p>
+        <b>Down: </b> <span id="downcounter">0</span><br>
+        <b>Up: </b> <span id="upcounter">0</span><br>
+    </p>
 </body>
+
+<script>
+    let downs = 0;
+    let ups = 0;
+
+    function down(el) {
+        el.style.backgroundColor = 'orange';
+        downs++;
+        document.getElementById("downcounter").innerHTML = downs;
+    }
+
+    function up(el) {
+        el.style.backgroundColor = 'green';
+        ups++;
+        document.getElementById("upcounter").innerHTML = ups;
+    }
+</script>
 
 </html>

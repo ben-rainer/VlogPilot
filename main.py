@@ -33,8 +33,8 @@ i_led.off()
 # ----------------------------------------------------
 # 1. Setup Wi-Fi Access Point Network (AP Mode)
 # ----------------------------------------------------
-SSID = "Pico2W-C4"
-PASSWORD = "Password123"  # Minimum 8 characters for WPA2
+SSID = "VlogPilot Control"
+PASSWORD = "321takeoff"  # Minimum 8 characters for WPA2
 
 # Create a wireless access point with preset SSID and IP settings, then turn it on
 ap = network.WLAN(network.AP_IF)

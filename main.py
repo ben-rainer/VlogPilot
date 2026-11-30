@@ -26,6 +26,11 @@ m_y = Pin(16, Pin.OUT) # 180deg servo
 pwm_x = PWM(m_x, freq=50, duty_u16=32768) # freq 50Hz, duty 50%
 pwm_y = PWM(m_y, freq=50, duty_u16=32768)
 
+# Define the end-time holders
+# Each axis will stop moving at the specified axis time
+deadline_x = -1
+deadline_y = -1
+
 # Define the indicator LED. We will turn this on when the MicroDot server is successfully defined.
 i_led = Pin("LED", Pin.OUT)
 i_led.off()
@@ -100,49 +105,105 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;}
 # Defined asynchronously so that other things may happen concurrently.
 @app.route('/motor/up/')
 async def motorup(request):
+    global deadline_y
+
+    # Update the y axis's deadline
+    deadline_y = time.ticks_add(time.ticks_ms(), 100)
+
     # Send a PWM to the motor
     pwm_y.init(freq=50, duty_u16=32768, duty_ns=2300 * 1000) # 90 deg
 
-    return 'sent'
+    return deadline_y
 
 @app.route('/motor/down/')
 async def motordown(request):
+    global deadline_y
+
+    # Update the y axis's deadline
+    deadline_y = time.ticks_add(time.ticks_ms(), 100)
+
     # Send a PWM to the motor
     pwm_y.init(freq=50, duty_u16=32768, duty_ns=500 * 1000) # -90 deg
 
-    return 'sent'
+    return deadline_y
 
 @app.route('/motor/left/')
 async def motorleft(request):
+    global deadline_x
+
+    # Update the y axis's deadline
+    deadline_x = time.ticks_add(time.ticks_ms(), 100)
+
     # Send a PWM to the motor
     pwm_x.init(freq=50, duty_u16=32768, duty_ns=1500 * 1000) # 90 deg
 
-    return 'sent'
+    return deadline_x
 
 @app.route('/motor/right/')
 async def motorright(request):
+    global deadline_x
+
+    # Update the y axis's deadline
+    deadline_x = time.ticks_add(time.ticks_ms(), 100)
+
     # Send a PWM to the motor
     pwm_x.init(freq=50, duty_u16=32768, duty_ns=1473 * 1000) # -90 deg
 
-    return 'sent'
+    return deadline_x
 
 @app.route('/motor/stopx/')
 async def motorstopx(request):
+    global deadline_x
+    deadline_x = 0
+
     # Send a PWM to the motor
     pwm_x.init(freq=50, duty_u16=32768, duty_ns=1484 * 1000) # stop
 
-    return 'sent'
+    return deadline_x
+
+@app.route('/motor/stopy/')
+async def motorstopy(request):
+    global deadline_y
+    deadline_y = 0
+
+    return deadline_y
+
 
 @app.route('/motor/reset/')
 async def reset(request):
+    global deadline_x, deadline_y
+
+    # Reset deadlines
+    deadline_x = 0
+    deadline_y = 0
+
     # Send a PWM to the motor
     pwm_x.init(freq=50, duty_u16=32768, duty_ns=1484 * 1000) # stop
     pwm_y.init(freq=50, duty_u16=32768, duty_ns=1500 * 1000) # 0 deg
 
-    return 'sent'
+    return 'reset'
+
+async def ticker():
+    global deadline_x,deadline_y
+
+    while True:
+        if deadline_x != -1 and time.ticks_diff(deadline_x, time.ticks_ms()) < 0:
+            await motorstopx(None)
+            deadline_x = -1
+
+        if deadline_y != -1 and time.ticks_diff(deadline_y, time.ticks_ms()) < 0:
+            await motorstopy(None)
+            deadline_y = -1
+
+        await asyncio.sleep_ms(10)
 
 # Since all routes were defined successfully, light the onboard indicator LED
 i_led.on()
 
+
+async def main():
+    asyncio.create_task(ticker())
+    await app.start_server(host='0.0.0.0', port=80)
+
 # Asynchronously run the MicroDot app. This should be the last command in the file.
-asyncio.run(app.start_server(host='0.0.0.0', port=80))
+asyncio.run(main())

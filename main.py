@@ -87,7 +87,7 @@ async def motorup(request):
     # pwm_y.init(freq=50, duty_u16=32768, duty_ns=2300 * 1000) # 90 deg
     ydir = True
 
-    return deadline_y
+    return str(deadline_y)
 
 @app.route('/motor/down/')
 async def motordown(request):
@@ -100,7 +100,7 @@ async def motordown(request):
     # pwm_y.init(freq=50, duty_u16=32768, duty_ns=500 * 1000) # -90 deg
     ydir = False
 
-    return deadline_y
+    return str(deadline_y)
 
 @app.route('/motor/left/')
 async def motorleft(request):
@@ -112,7 +112,7 @@ async def motorleft(request):
     # Send a PWM to the motor
     pwm_x.init(freq=50, duty_u16=32768, duty_ns=1500 * 1000) # 90 deg
 
-    return deadline_x
+    return str(deadline_x)
 
 @app.route('/motor/right/')
 async def motorright(request):
@@ -124,7 +124,7 @@ async def motorright(request):
     # Send a PWM to the motor
     pwm_x.init(freq=50, duty_u16=32768, duty_ns=1473 * 1000) # -90 deg
 
-    return deadline_x
+    return str(deadline_x)
 
 @app.route('/motor/stopx/')
 async def motorstopx(request):
@@ -134,7 +134,7 @@ async def motorstopx(request):
     # Send a PWM to the motor
     pwm_x.init(freq=50, duty_u16=32768, duty_ns=1484 * 1000) # stop
 
-    return deadline_x
+    return str(deadline_x)
 
 @app.route('/motor/stopy/')
 async def motorstopy(request):
@@ -142,7 +142,7 @@ async def motorstopy(request):
     deadline_y = 0
     ydir = None
 
-    return deadline_y
+    return str(deadline_y)
 
 
 @app.route('/motor/reset/')

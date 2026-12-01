@@ -14,6 +14,7 @@ Each prototype of this system is on a separate branch. This preserves a good edi
 - [`main`](https://github.com/ben-rainer/VlogPilot) - The code intended to be loaded onto a microcontroller
 - [`proto-1`](https://github.com/ben-rainer/VlogPilot/tree/proto-1) - First prototype for turning on/off an LED
 - [`proto-2`](https://github.com/ben-rainer/VlogPilot/tree/proto-2) - Second prototype for controlling dual servo motors
+- [`proto-3`](https://github.com/ben-rainer/VlogPilot/tree/proto-2) - Controlling dual servo motors with a bare-bones UI
 
 # Repo Setup
 If you intend to obtain the code or modify the repo, follow these steps:
@@ -44,6 +45,8 @@ Once the above setup has been done for a board, congrats! You can now run the pr
 2. In VS Code, make the desired changes to `main.py`. It is recommended to commit these changes to this repository immediately.
 3. Right-click the `main.py` file in the VS Code file explorer and select **MicroPico > Upload File to Board**
 4. Close VS Code, unplug the board, and connect it to a power source again. The code should execute.
+
+If you are changing the interface, make sure the HTML passed into the string is minified using a HTML/CSS/JS minifier. I recommend [this one](https://www.minifier.org/html-minifier) with the option "Decode Entity Characters" turned off (so that the file can remain in UTF-8 encoding).
 
 # Dependancies
 - We use the MicroPython standard library, including the `network`, `time`, `uasyncio` and `machine` libraries.

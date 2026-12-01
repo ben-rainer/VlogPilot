@@ -31,6 +31,9 @@ pwm_y = PWM(m_y, freq=50, duty_u16=32768)
 deadline_x = -1
 deadline_y = -1
 
+ypos = 1500
+ydir = None
+
 # Define the indicator LED. We will turn this on when the MicroDot server is successfully defined.
 i_led = Pin("LED", Pin.OUT)
 i_led.off()
@@ -75,25 +78,27 @@ async def index(request):
 # Defined asynchronously so that other things may happen concurrently.
 @app.route('/motor/up/')
 async def motorup(request):
-    global deadline_y
+    global deadline_y, ydir
 
     # Update the y axis's deadline
-    deadline_y = time.ticks_add(time.ticks_ms(), 100)
+    deadline_y = time.ticks_add(time.ticks_ms(), 7000)
 
     # Send a PWM to the motor
-    pwm_y.init(freq=50, duty_u16=32768, duty_ns=2300 * 1000) # 90 deg
+    # pwm_y.init(freq=50, duty_u16=32768, duty_ns=2300 * 1000) # 90 deg
+    ydir = True
 
     return deadline_y
 
 @app.route('/motor/down/')
 async def motordown(request):
-    global deadline_y
+    global deadline_y, ydir
 
     # Update the y axis's deadline
-    deadline_y = time.ticks_add(time.ticks_ms(), 100)
+    deadline_y = time.ticks_add(time.ticks_ms(), 7000)
 
     # Send a PWM to the motor
-    pwm_y.init(freq=50, duty_u16=32768, duty_ns=500 * 1000) # -90 deg
+    # pwm_y.init(freq=50, duty_u16=32768, duty_ns=500 * 1000) # -90 deg
+    ydir = False
 
     return deadline_y
 
@@ -133,8 +138,9 @@ async def motorstopx(request):
 
 @app.route('/motor/stopy/')
 async def motorstopy(request):
-    global deadline_y
+    global deadline_y, ydir
     deadline_y = 0
+    ydir = None
 
     return deadline_y
 
@@ -164,12 +170,16 @@ async def ticker():
         if deadline_y != -1 and time.ticks_diff(deadline_y, time.ticks_ms()) < 0:
             await motorstopy(None)
             deadline_y = -1
+        else:
+            if ydir == True and ypos < 2300: ypos += 5
+            if ydir == False and ypos > 500: ypos -= 5
+
+            pwm_y.init(freq=50, duty_u16=32768, duty_ns=ypos * 1000)
 
         await asyncio.sleep_ms(10)
 
 # Since all routes were defined successfully, light the onboard indicator LED
 i_led.on()
-
 
 async def main():
     asyncio.create_task(ticker())

@@ -160,7 +160,7 @@ async def reset(request):
     return 'reset'
 
 async def ticker():
-    global deadline_x,deadline_y
+    global deadline_x,deadline_y,ypos,ydir
 
     while True:
         if deadline_x != -1 and time.ticks_diff(deadline_x, time.ticks_ms()) < 0:

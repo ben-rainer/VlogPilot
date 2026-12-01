@@ -99,14 +99,17 @@
 <body>
     <main>
         <h1>VlogPilot</h1>
-        <div class="grid"><button class="stop" onclick="send('stopx')"
-                aria-label="Stop horizontal rotation">STOP</button>
-            <button onpointerdown="y('up')"    onpointerup="y('off')" onpointerleave="y('off')" onpointercancel="y('off')" onpointerout="y('off')" aria-label="Tilt up">&#9650;</button><span></span>
+        <div class="grid">
+            <span></span>
+            <button onpointerdown="y('up')"    onpointerup="y('off')" onpointerleave="y('off')" onpointercancel="y('off')" onpointerout="y('off')" aria-label="Tilt up">&#9650;</button>
+            <span></span>
+            
             <button onpointerdown="x('left')"  onpointerup="x('off')" onpointerleave="x('off')" onpointercancel="x('off')" onpointerout="x('off')" aria-label="Rotate left">&#9664;</button>
             <button class="reset" onclick="r()" aria-label="Reset position">RESET</button>
-            <button onpointerdown="x('right')" onpointerup="x('off')" onpointerleave="x('off')" onpointercancel="x('off')" onpointerout="x('off')" aria-label="Rotate right">&#9654;</button><span></span>
+            <button onpointerdown="x('right')" onpointerup="x('off')" onpointerleave="x('off')" onpointercancel="x('off')" onpointerout="x('off')" aria-label="Rotate right">&#9654;</button>
+            
+            <span></span>
             <button onpointerdown="y('down')"  onpointerup="y('off')" onpointerleave="y('off')" onpointercancel="y('off')" onpointerout="y('off')" aria-label="Tilt down">&#9660;</button>
-
             <span></span>
         </div>
     </main>

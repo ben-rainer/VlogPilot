@@ -43,6 +43,7 @@ i_led.off()
 # ----------------------------------------------------
 SSID = "VlogPilot Control"
 PASSWORD = "321takeoff"  # Minimum 8 characters for WPA2
+network.hostname("go") # make the page accessible at http://go.local/
 
 # Create a wireless access point with preset SSID and IP settings, then turn it on
 ap = network.WLAN(network.AP_IF)
@@ -58,6 +59,7 @@ while not ap.active():
 ip = ap.ifconfig()[0]
 print(f"AP Active: '{SSID}'")
 print(f"Access Point IP: {ip}")
+print("Visit it at http://go.local/")
 
 # The website will be visitable at http://192.168.4.1/ on connected devices.
 

@@ -142,6 +142,9 @@ async def motorstopy(request):
     deadline_y = 0
     ydir = None
 
+    # Disable the PWM
+    pwm_y.deinit()
+
     return str(deadline_y)
 
 

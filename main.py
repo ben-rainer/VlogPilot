@@ -147,15 +147,22 @@ async def motorstopy(request):
 
 @app.route('/motor/reset/')
 async def reset(request):
-    global deadline_x, deadline_y
+    global deadline_x, deadline_y, ydir, ypos
 
     # Reset deadlines
     deadline_x = 0
     deadline_y = 0
 
     # Send a PWM to the motor
-    pwm_x.init(freq=50, duty_u16=32768, duty_ns=1484 * 1000) # stop
-    pwm_y.init(freq=50, duty_u16=32768, duty_ns=1500 * 1000) # 0 deg
+    # pwm_x.init(freq=50, duty_u16=32768, duty_ns=1484 * 1000) # stop
+    # pwm_y.init(freq=50, duty_u16=32768, duty_ns=1500 * 1000) # 0 deg
+
+    await motorstopx(None)
+    await motorstopy(None)
+
+    deadline_y = time.ticks_add(time.ticks_ms(), 1000)
+    ydir = None
+    ypos = 1500
 
     return 'reset'
 

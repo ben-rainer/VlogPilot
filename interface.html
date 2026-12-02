@@ -107,7 +107,7 @@
             <span></span>
             
             <button onpointerdown="x('left')"  onpointerup="x('off')" onpointerleave="x('off')" onpointercancel="x('off')" onpointerout="x('off')" aria-label="Rotate left">&#9664;</button>
-            <button class="reset" onclick="r()" aria-label="Reset position">RESET</button>
+            <button class="reset" onpointerdown="r()" aria-label="Reset position">RESET</button>
             <button onpointerdown="x('right')" onpointerup="x('off')" onpointerleave="x('off')" onpointercancel="x('off')" onpointerout="x('off')" aria-label="Rotate right">&#9654;</button>
             
             <span></span>
@@ -116,13 +116,16 @@
         </div>
     </main>
     <script>
+        let xs = Date.now();
+        let ys = Date.now();
+
         function send(cmd) { 
             fetch('/motor/' + cmd + '/').catch(() => { }); 
         }
 
         function x(a) {
-
-            if(a == 'off') {
+            if(a == 'off' && Date.now() - xs > 500) {
+                xs = Date.now();
                 send('stopx');
             } else {
                 send(a);
@@ -130,7 +133,8 @@
         }
 
         function y(a) { 
-            if(a == 'off') {
+            if(a == 'off' && Date.now() - ys > 500) {
+                ys = Date.now();
                 send('stopy');
             } else {
                 send(a);
@@ -140,6 +144,10 @@
         function r() {
             send('reset');
         }
+
+        document.querySelectorAll("button").forEach(el => {
+            el.ontouchstart = (e) => {e.preventDefault();}
+        })
     </script>
 </body>
 

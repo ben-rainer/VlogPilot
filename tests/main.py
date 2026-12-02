@@ -7,7 +7,7 @@ from machine import Pin, PWM
 import time
 
 # Choose the GPIO pin
-pin = Pin(14, Pin.OUT)
+pin = Pin(16, Pin.OUT)
 
 pwm = PWM(pin, freq=50, duty_u16=32768)  # create a PWM object on a pin
                                          # and set freq 50 Hz and duty 50%
@@ -30,12 +30,20 @@ f = 50
 # Initialize the Pulse Width Modulation command
 # This would move a 180 servo to somewhere slightly >0 degrees
 # This would tell a 360 servo to move slowly in a positive direction
-pwm.init(freq=f, duty_u16=32768, duty_ns=1600 * 1000)
+# Full up
+pwm.init(freq=f, duty_u16=32768, duty_ns=1900 * 1000)
 
 time.sleep(1.5)
 
 # Change the command
-pwm.init(freq=f, duty_u16=32768, duty_ns=1400 * 1000)
+# Full down
+pwm.init(freq=f, duty_u16=32768, duty_ns=2600 * 1000)
+
+time.sleep(1.5)
+
+# Change the command
+# Home
+pwm.init(freq=f, duty_u16=32768, duty_ns=2200 * 1000)
 
 time.sleep(1.5)
 

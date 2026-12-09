@@ -19,8 +19,8 @@ from microdot import Microdot # type: ignore
 time.sleep(2)
 
 # Define the Motor GPIO Pins
-m_x = Pin(20, Pin.OUT) # 360deg servo
-m_y = Pin(16, Pin.OUT) # 180deg servo
+m_x = Pin(22, Pin.OUT) # 360deg servo
+m_y = Pin(21, Pin.OUT) # 180deg servo
 
 # Motor PWM instances
 pwm_x = PWM(m_x, freq=50, duty_u16=32768) # freq 50Hz, duty 50%
